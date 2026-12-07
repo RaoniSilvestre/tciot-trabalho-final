@@ -1,0 +1,14 @@
+[build]
+target = "xtensa-esp32-espidf"
+
+[target.xtensa-esp32-espidf]
+linker = "ldproxy"
+runner = "espflash flash --monitor"
+rustflags = ["--cfg", "espidf_time64"]
+
+[unstable]
+build-std = ["std", "panic_abort"]
+
+[env]
+# Nível de log compilado no firmware (EspLogger lê em tempo de compilação).
+ESP_LOG = { value = "info" }

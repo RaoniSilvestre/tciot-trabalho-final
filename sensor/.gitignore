@@ -1,0 +1,11 @@
+/.vscode
+/.embuild
+/target
+/Cargo.lock
+
+# Credenciais locais (nunca commitar)
+.env
+
+# Configuração gerada pelo ESP-IDF a partir do sdkconfig.defaults
+sdkconfig
+sdkconfig.old

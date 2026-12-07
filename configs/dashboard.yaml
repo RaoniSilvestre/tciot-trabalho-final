@@ -1,0 +1,125 @@
+views:
+  - type: sections
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Controles
+            heading_style: title
+          - type: tile
+            entity: switch.esp32_sala_bomba
+            show_entity_picture: false
+            hide_state: false
+            vertical: true
+            features:
+              - type: toggle
+            features_position: bottom
+            grid_options:
+              columns: 12
+              rows: auto
+          - type: tile
+            entity: select.esp32_sala_modo_de_simulacao
+            color: primary
+            show_entity_picture: false
+            vertical: true
+            features:
+              - style: buttons
+                type: select-options
+            features_position: bottom
+            grid_options:
+              columns: 12
+              rows: auto
+      - type: grid
+        cards:
+          - type: heading
+            heading: Histórico de sensoriamento
+            heading_style: title
+            icon: mdi:chart-areaspline
+          - type: history-graph
+            entities:
+              - sensor.esp32_sala_temperatura_sala
+            hours_to_show: 24
+            expand_legend: false
+          - type: history-graph
+            entities:
+              - sensor.esp32_sala_umidade_sala
+            hours_to_show: 24
+          - type: history-graph
+            grid_options:
+              columns: full
+              rows: 4
+            entities:
+              - sensor.bedroom_esp32_sala_unnamed_statistics
+            title: Ativações da bomba
+            hours_to_show: 24
+        column_span: 2
+    title: Sensores e atuadores
+    icon: mdi:leak
+    cards: []
+    show_icon_and_title: true
+  - type: sections
+    title: Saúde do sistema
+    path: saude-do-sistema
+    icon: mdi:bottle-tonic-plus
+    show_icon_and_title: true
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Saúde do ESP32
+            heading_style: title
+            icon: mdi:car-esp
+          - type: history-graph
+            entities:
+              - entity: sensor.bedroom_esp32_sala_erros_de_leitura_dht
+            title: Erros de leitura DHT11
+            hours_to_show: 24
+            show_names: true
+            label_position: below
+            logarithmic_scale: false
+            expand_legend: false
+          - type: tile
+            entity: sensor.bedroom_esp32_sala_qualidade_do_sinal
+            vertical: true
+            features_position: bottom
+          - type: tile
+            entity: sensor.bedroom_esp32_sala_uptime
+            vertical: true
+            features_position: bottom
+          - type: tile
+            entity: sensor.bedroom_esp32_sala_erros_de_leitura_dht
+            vertical: true
+            features_position: bottom
+          - type: tile
+            entity: sensor.bedroom_esp32_sala_sinal_wi_fi
+            vertical: true
+            features_position: bottom
+      - type: grid
+        cards:
+          - type: heading
+            heading: Saúde do OrangePi
+            heading_style: title
+            icon: mdi:bottle-tonic-plus-outline
+          - type: tile
+            entity: sensor.system_monitor_uptime
+            name: Uptime
+            vertical: true
+            features_position: bottom
+          - type: tile
+            entity: sensor.system_monitor_disk_free
+            name: Cartão SD
+            show_entity_picture: false
+            vertical: true
+            features_position: bottom
+          - type: tile
+            entity: sensor.system_monitor_disk_free_mnt_ssd
+            name: SSD
+            color: primary
+            vertical: true
+            features_position: bottom
+          - type: gauge
+            entity: sensor.system_monitor_memory_usage
+            name: RAM
+            grid_options:
+              columns: 18
+        column_span: 2

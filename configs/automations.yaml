@@ -1,0 +1,29 @@
+alias: Ligar bomba quando estiver muito quente
+description: ''
+triggers:
+  - trigger: numeric_state
+    entity_id:
+      - sensor.esp32_sala_temperatura_sala
+    above: 33
+    for:
+      hours: 0
+      minutes: 0
+      seconds: 30
+conditions: []
+actions:
+  - action: switch.turn_on
+    metadata: {}
+    target:
+      entity_id: switch.esp32_sala_bomba
+    data: {}
+  - action: mqtt.publish
+    metadata: {}
+    data:
+      evaluate_payload: false
+      qos: '1'
+      retain: false
+      topic: bot/alerta
+      payload: >-
+        {"text":"🌡️ Temperatura acima de 33 °C (agora {{
+        trigger.payload_json.temperatura }} °C)"}
+mode: single

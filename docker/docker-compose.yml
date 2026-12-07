@@ -1,0 +1,62 @@
+name: tciot
+
+services:
+  ollama:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.ollama
+    env_file: ../.env
+    environment:
+      OLLAMA_KEEP_ALIVE: 10m
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      # So fica healthy depois que o modelo do .env foi baixado.
+      test:
+        [
+          "CMD-SHELL",
+          "ollama list | grep -Fq \"$${LLM_MODEL:-qwen2.5:1.5b}\"",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+    mem_limit: 3g
+
+  agent:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.agent
+    command: ["node", "--import", "tsx", "src/agent/main.ts"]
+    env_file: ../.env
+    environment:
+      MQTT_URL: mqtt://host.docker.internal:1883
+      HA_BASE_URL: http://host.docker.internal:8123
+      LLM_BASE_URL: http://ollama:11434/v1
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ../data:/app/data
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: unless-stopped
+    mem_limit: 512m
+
+  bridge:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.agent
+    command: ["node", "--import", "tsx", "src/bridge/main.ts"]
+    env_file: ../.env
+    environment:
+      MQTT_URL: mqtt://host.docker.internal:1883
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ../data:/app/data
+    restart: unless-stopped
+    mem_limit: 512m
+
+volumes:
+  ollama:

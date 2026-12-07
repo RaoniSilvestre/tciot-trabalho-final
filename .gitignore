@@ -1,0 +1,27 @@
+# Segredos
+.env
+agent/.env
+sensor/.env
+
+# Dados locais
+data/
+agent/data/
+
+# Node
+node_modules/
+agent/node_modules/
+
+# SQLite / logs
+*.db
+*.db-*
+*.log
+
+# Firmware
+sensor/target/
+sensor/.embuild/
+sensor/sdkconfig
+sensor/sdkconfig.old
+
+# Entregaveis locais
+gem.pdf
+.DS_Store

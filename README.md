@@ -38,8 +38,8 @@ Celular (WhatsApp, self-chat)
 
 ## Quick start (Docker)
 
-Pré-requisitos: Docker + Compose, Mosquitto e Home Assistant no host (HA em
-Docker), e o ESP32 ligado.
+Pré-requisitos: Docker + Compose na Orange Pi, Mosquitto e Home Assistant em
+containers Docker na placa, e o ESP32 ligado.
 
 ```bash
 cp .env.example .env
@@ -81,12 +81,13 @@ cd docker && docker compose up -d --build
 | `SUMMARY_TIME` | Resumo diário automático (padrão `14:00`) |
 | `PUMP_MAX_MINUTES`, `RATE_LIMIT_PER_MIN` | Limites de segurança |
 
-O Docker força `MQTT_URL` e `HA_BASE_URL` para `host.docker.internal`; se o
-broker/HA estiverem em outra máquina, ajuste no `docker-compose.yml`.
+O Docker força `MQTT_URL` e `HA_BASE_URL` para `host.docker.internal`; se os
+containers do broker/HA estiverem em outra máquina, ajuste no
+`docker-compose.yml`.
 
 ## Home Assistant
 
-- Broker Mosquitto e HA no host.
+- Broker Mosquitto e HA em containers Docker na Orange Pi.
 - Integração MQTT com o Discovery do firmware (sensores, switch da bomba,
   select de modo e saúde do nó).
 - Automações fixas (temperatura/umidade) publicam em `bot/alerta`.

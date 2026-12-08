@@ -130,15 +130,17 @@ Ligar a bomba **sempre** passa por confirmação de 60 s e é limitado a 10 min
 
 Tudo em `docker/`, na raiz do monorepo. O Compose sobe **3 serviços**: `ollama`, `agent` e `bridge`.
 O próprio container do Ollama faz o `ollama pull "$LLM_MODEL"` no início e só
-depois fica `healthy`; o agente espera isso. Mosquitto e HA continuam fora, no
-host.
+depois fica `healthy`; o agente espera isso. Mosquitto e HA também rodam em
+containers Docker na Orange Pi.
 
 Pré-requisitos:
 
-- Docker + Compose no host;
-- Mosquitto e HA escutando na interface do host (não só `127.0.0.1`);
+- Docker + Compose na Orange Pi;
+- Mosquitto e HA com portas publicadas na placa (acessíveis aos containers do
+  compose);
 - `.env` na raiz preenchido (`MQTT_USERNAME`, `MQTT_PASSWORD`, `HA_TOKEN`, etc.);
-- **pare o Ollama do host** se ele estiver rodando, para não duplicar RAM.
+- **pare qualquer instância do Ollama fora deste compose** na placa, para não
+  duplicar RAM.
 
 ```bash
 # da raiz do projeto
@@ -162,11 +164,12 @@ Detalhes:
   o `agent` depende de `ollama: condition: service_healthy`.
 - `LLM_BASE_URL` dentro do agente é `http://ollama:11434/v1`.
 - `MQTT_URL` e `HA_BASE_URL` são forçados para `host.docker.internal`, via
-  `extra_hosts`. Se o broker/HA estiverem em outra máquina, troque essas URLs
-  no `docker-compose.yml`.
-- Se o Mosquitto estiver bound só em `127.0.0.1` e o `host.docker.internal`
-  falhar, troque `MQTT_URL` para o IP da Pi (`mqtt://192.168.1.129:1883`) ou
-  use `network_mode: host` nos serviços `agent` e `bridge`.
+  `extra_hosts`. Se os containers do broker/HA estiverem em outra máquina,
+  troque essas URLs no `docker-compose.yml`.
+- Se o container do Mosquitto publicar a porta só em `127.0.0.1` e o
+  `host.docker.internal` falhar, troque `MQTT_URL` para o IP da Pi
+  (`mqtt://192.168.1.129:1883`) ou use `network_mode: host` nos serviços
+  `agent` e `bridge`.
 - Volume `tciot_ollama`: o modelo não é rebaixado a cada `up`.
 - Parar: `docker compose -f docker/docker-compose.yml down` (os volumes e
   `./data` ficam).

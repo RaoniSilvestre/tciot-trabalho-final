@@ -98,8 +98,8 @@ Celular (WhatsApp, self-chat)
 - **Alertas fixos no HA**: regras críticas não dependem do LLM.
 - **Alertas ad-hoc no agente**: `criar_alerta` atende pedidos do tipo “me avisa
   quando a umidade cair abaixo de 40”.
-- **Docker**: três serviços (`ollama`, `agent`, `bridge`); Mosquitto e HA ficam
-  no host (instalação Docker do HA).
+- **Docker**: o compose do projeto sobe três serviços (`ollama`, `agent`,
+  `bridge`); Mosquitto e HA também rodam em containers Docker na Orange Pi.
 
 ## Limitações conhecidas
 

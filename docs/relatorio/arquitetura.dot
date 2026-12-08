@@ -1,0 +1,87 @@
+digraph arquitetura {
+  graph [
+    rankdir=LR,
+    bgcolor="white",
+    fontname="Liberation Sans",
+    fontsize=9,
+    nodesep=0.35,
+    ranksep=0.55,
+    pad=0.18,
+    splines=true,
+  ];
+
+  node [
+    shape=box,
+    style="rounded,filled",
+    fontname="Liberation Sans",
+    fontsize=9.5,
+    color="#1F3A5F",
+    penwidth=1.0,
+    fillcolor="#F4F7FA",
+    margin="0.14,0.09",
+  ];
+
+  edge [
+    fontname="Liberation Sans",
+    fontsize=7.6,
+    color="#4A5568",
+    fontcolor="#3B4656",
+    arrowsize=0.55,
+    penwidth=0.9,
+  ];
+
+  whatsapp [
+    label="WhatsApp\n(celular)",
+    fillcolor="#E8F1FB",
+  ];
+
+  bridge [
+    label="Bridge\n(Baileys)",
+    fillcolor="#F4F7FA",
+  ];
+
+  mqtt [
+    label="Mosquitto\nbroker MQTT",
+    shape=box3d,
+    fillcolor="#FFF3D6",
+  ];
+
+  agent [
+    label="Agente\n(Node/TS)",
+    fillcolor="#F4F7FA",
+  ];
+
+  ollama [
+    label="Ollama\nqwen2.5:1.5b",
+    fillcolor="#EDF5F0",
+  ];
+
+  ha [
+    label="Home Assistant\nRecorder · Dashboard\nAutomações fixas",
+    fillcolor="#F1EDF8",
+  ];
+
+  esp [
+    label="ESP32 + DHT11\nbomba d'água",
+    fillcolor="#FDE8E8",
+  ];
+
+  whatsapp -> bridge [label="mensagem"];
+  bridge -> mqtt [label="bot/entrada"];
+  mqtt -> agent [label="bot/entrada"];
+  agent -> ollama [label="tool calling", style=dashed];
+  agent -> mqtt [label="bot/saida\nbomba/set"];
+  mqtt -> bridge [label="bot/saida\nbot/alerta"];
+  bridge -> whatsapp [label="resposta\nalerta"];
+
+  mqtt -> esp [label="comandos"];
+  esp -> mqtt [label="telemetria\nstatus/estado"];
+
+  mqtt -> ha [label="Discovery\nestado"];
+  ha -> mqtt [label="bot/alerta"];
+  ha -> agent [label="histórico\n(HTTP)", style=dashed];
+
+  { rank=same; bridge; agent; }
+  { rank=same; mqtt; }
+  { rank=same; ha; esp; }
+}
